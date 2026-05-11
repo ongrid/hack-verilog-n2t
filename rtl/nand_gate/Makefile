@@ -8,6 +8,8 @@ VCD = $(TOP).vcd
 # tool names
 IVERILOG = iverilog
 VVP      = vvp
+VERILATOR = verilator
+VERILATOR_FLAGS = --lint-only --sv -Wall
 
 # targets
 all: sim
@@ -22,6 +24,10 @@ $(SIM): $(SRC) $(TB)
 # Run simulation
 sim: $(SIM)
 	$(VVP) $(SIM)
+
+.PHONY: lint
+lint:
+	$(VERILATOR) $(VERILATOR_FLAGS) $(SRC)
 
 # Remove all generated files
 clean:
